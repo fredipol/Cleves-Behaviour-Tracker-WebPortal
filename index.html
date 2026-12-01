@@ -23,56 +23,48 @@
     </section>
 
     <section class="downloads" aria-labelledby="downloads-title">
-      <h2 id="downloads-title">Choose your device</h2>
+      <h2 id="downloads-title">Download for Windows</h2>
       <article class="download-row">
-        <div class="device-icon windows" aria-hidden="true">▦</div>
-        <div class="device-copy"><h3>Windows</h3><p>For 64-bit Windows computers</p></div>
-        <a class="download-link unavailable" id="windows-download" href="#windows-download" aria-disabled="true">Download installer</a>
-      </article>
-      <article class="download-row">
-        <div class="device-icon mac" aria-hidden="true">⌘</div>
-        <div class="device-copy"><h3>macOS</h3><p>For Intel Mac computers</p></div>
-        <span class="coming-soon">Download coming soon</span>
+        <!-- Windows logo source: https://commons.wikimedia.org/wiki/File:Windows_logo_-_2021.svg. Windows is a Microsoft trademark. -->
+        <div class="device-icon windows" aria-hidden="true"><img class="windows-logo" src="Assets/Windows-logo-2021.svg" alt=""></div>
+        <div class="device-copy"><h3>Windows</h3><p>Latest version <span id="version-number">Checking…</span> · For 64-bit Windows computers</p></div>
+        <a class="download-link unavailable" id="windows-download" href="#windows-download" aria-disabled="true">Download</a>
       </article>
     </section>
 
     <p class="guide-link"><a href="user-guide.html">Read the user guide →</a></p>
+    <p class="guide-link"><a href="privacy.html">Data protection and privacy →</a></p>
 
     <section class="notes" aria-label="App information">
       <div><h2>Using the app</h2><p>Record Reminder, Caution, or Consequence for each student. Daily records reset overnight; the history can be reviewed and exported from the app.</p></div>
       <div><h2>Your data</h2><p>Class lists and records are saved on the computer where the app is used. They are not uploaded to this website.</p></div>
     </section>
 
-    <p class="download-note" id="download-note">Checking for the latest Windows installer…</p>
+    <p class="download-note" id="download-note">Checking GitHub for the latest Windows release…</p>
     <footer>Cleves Behaviour Tracker <span>·</span> School use <span>·</span> Created by Fred Pollard, 2026</footer>
   </main>
   <script>
     (async () => {
       const link = document.getElementById('windows-download');
+      const version = document.getElementById('version-number');
       const note = document.getElementById('download-note');
-      const host = window.location.hostname;
-      if (!host.endsWith('.github.io')) {
-        note.textContent = 'The latest Windows installer is available from this website’s GitHub release.';
-        return;
-      }
-      const owner = host.slice(0, -'.github.io'.length);
-      const pathParts = window.location.pathname.split('/').filter(Boolean);
-      const repository = pathParts[0] || `${owner}.github.io`;
       try {
-        const response = await fetch(`https://api.github.com/repos/${owner}/${repository}/releases/latest`, {
+        const response = await fetch('https://api.github.com/repos/fredipol/Cleves-Behaviour-Tracker-WebPortal/releases/latest', {
           headers: { Accept: 'application/vnd.github+json' }
         });
         if (!response.ok) throw new Error(`Release lookup returned ${response.status}`);
         const release = await response.json();
+        version.textContent = release.tag_name.replace(/^v/i, '');
         const installer = (release.assets || []).find(asset => asset.name === 'Cleves-Behaviour-Tracker-Setup.exe')
           || (release.assets || []).find(asset => /^Cleves-Behaviour-Tracker-Setup-\d+\.\d+\.\d+\.exe$/i.test(asset.name));
-        if (!installer) throw new Error('No Windows installer asset found');
+        if (!installer) throw new Error('No Windows download found in the latest stable release');
         link.href = installer.browser_download_url;
         link.classList.remove('unavailable');
         link.removeAttribute('aria-disabled');
-        note.textContent = `Download version ${release.tag_name.replace(/^v/i, '')} for Windows.`;
+        note.textContent = 'The download link points to the latest stable Windows release.';
       } catch (_) {
-        note.textContent = 'The latest Windows installer could not be found. Please try again later.';
+        version.textContent = 'Unavailable';
+        note.textContent = 'The latest Windows download could not be found. Please try again later.';
       }
     })();
   </script>

@@ -1,6 +1,6 @@
 # Cleves Behaviour Tracker website
 
-Static homepage for Cleves Behaviour Tracker, ready for GitHub Pages. The Windows download button looks up the latest stable GitHub Release. The macOS button remains a placeholder.
+Static website for Cleves Behaviour Tracker, ready for GitHub Pages. The homepage gets the latest stable Windows release and version directly from the GitHub Releases API. The site also includes user guide and privacy pages.
 
 ## Publish with GitHub Desktop
 
