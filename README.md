@@ -1,6 +1,6 @@
 # Cleves Behaviour Tracker website
 
-Static homepage for Cleves Behaviour Tracker, ready for GitHub Pages. The Windows and macOS download buttons are placeholders until installers and public release links are available.
+Static homepage for Cleves Behaviour Tracker, ready for GitHub Pages. The Windows download button looks up the latest stable GitHub Release. The macOS button remains a placeholder.
 
 ## Publish with GitHub Desktop
 
@@ -14,4 +14,6 @@ The site uses `index.html` as its homepage and keeps its styles and app icon in 
 
 ## Make the Windows download available
 
-GitHub Pages cannot host the 110 MB installer as a normal repository file. The Windows button is set up to download `Cleves-Behaviour-Tracker-Setup-1.3.0.exe` from the latest GitHub Release in this website repository. After publishing the site, create a release in the same GitHub repository and upload the installer from `../artifacts/installer/`. The button will then resolve to that release automatically on the standard `github.io` Pages address. For a custom Pages domain, update the release URL logic in `index.html` with the repository owner and name.
+The Windows button queries this repository's GitHub Releases API and links to the installer asset in the latest stable release. It prefers `Cleves-Behaviour-Tracker-Setup.exe` and accepts the older versioned filename as a fallback. There is no need to edit the website when publishing another release.
+
+Build the installer using `../installer/build-windows.ps1`, then attach `../artifacts/installer/Cleves-Behaviour-Tracker-Setup.exe` to a stable release in this repository. Set the release tag to match the app version, such as `v1.3.1`, and publish only after the installer is attached. Creating a code commit or pushing the website does not build an installer or publish a release. GitHub Pages does not host the installer file itself; it points users to the release asset.

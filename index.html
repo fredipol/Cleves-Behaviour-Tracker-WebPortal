@@ -41,23 +41,37 @@
       <div><h2>Your data</h2><p>Class lists and records are saved on the computer where the app is used. They are not uploaded to this website.</p></div>
     </section>
 
-    <p class="download-note" id="download-note">The download link will work after the installer is attached to a GitHub release for this website repository.</p>
+    <p class="download-note" id="download-note">Checking for the latest Windows installer…</p>
     <footer>Cleves Behaviour Tracker <span>·</span> School use <span>·</span> Created by Fred Pollard, 2026</footer>
   </main>
   <script>
-    (() => {
+    (async () => {
       const link = document.getElementById('windows-download');
       const note = document.getElementById('download-note');
       const host = window.location.hostname;
-      if (!host.endsWith('.github.io')) return;
-
+      if (!host.endsWith('.github.io')) {
+        note.textContent = 'The latest Windows installer is available from this website’s GitHub release.';
+        return;
+      }
       const owner = host.slice(0, -'.github.io'.length);
       const pathParts = window.location.pathname.split('/').filter(Boolean);
       const repository = pathParts[0] || `${owner}.github.io`;
-      link.href = `https://github.com/${owner}/${repository}/releases/latest/download/Cleves-Behaviour-Tracker-Setup-1.3.0.exe`;
-      link.classList.remove('unavailable');
-      link.removeAttribute('aria-disabled');
-      note.textContent = 'Download the Windows installer from this website’s latest release.';
+      try {
+        const response = await fetch(`https://api.github.com/repos/${owner}/${repository}/releases/latest`, {
+          headers: { Accept: 'application/vnd.github+json' }
+        });
+        if (!response.ok) throw new Error(`Release lookup returned ${response.status}`);
+        const release = await response.json();
+        const installer = (release.assets || []).find(asset => asset.name === 'Cleves-Behaviour-Tracker-Setup.exe')
+          || (release.assets || []).find(asset => /^Cleves-Behaviour-Tracker-Setup-\d+\.\d+\.\d+\.exe$/i.test(asset.name));
+        if (!installer) throw new Error('No Windows installer asset found');
+        link.href = installer.browser_download_url;
+        link.classList.remove('unavailable');
+        link.removeAttribute('aria-disabled');
+        note.textContent = `Download version ${release.tag_name.replace(/^v/i, '')} for Windows.`;
+      } catch (_) {
+        note.textContent = 'The latest Windows installer could not be found. Please try again later.';
+      }
     })();
   </script>
 </body>
