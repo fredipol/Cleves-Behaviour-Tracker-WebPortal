@@ -332,3 +332,14 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+.report-note {
+  margin: 0 0 14px 3px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.intro .report-note {
+  margin-top: 8px;
+  font-size: 11px;
+}
