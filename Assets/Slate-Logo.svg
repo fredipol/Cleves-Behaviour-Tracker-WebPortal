@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 132" role="img" aria-labelledby="title">
+  <title id="title">Slate</title>
+  <g fill="none" stroke="#273238" stroke-width="12">
+    <rect x="8" y="8" width="116" height="116" rx="28"/>
+  </g>
+  <g fill="#91AD8E">
+    <rect x="29" y="31" width="74" height="16" rx="8"/>
+    <rect x="29" y="58" width="74" height="16" rx="8"/>
+    <rect x="29" y="85" width="74" height="16" rx="8"/>
+  </g>
+  <text x="150" y="96" fill="#273238" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="92" font-weight="700" letter-spacing="-4">Slate</text>
+</svg>

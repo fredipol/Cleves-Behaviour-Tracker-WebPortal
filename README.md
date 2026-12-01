@@ -1,6 +1,6 @@
-# Cleves Behaviour Tracker website
+# Slate Behaviour Tracker website
 
-Static website for Cleves Behaviour Tracker, ready for GitHub Pages. The homepage gets the latest stable Windows release and version directly from the GitHub Releases API. The site also includes user guide and privacy pages.
+Static website for Slate Behaviour Tracker, ready for GitHub Pages. The homepage gets the latest stable Windows release and version directly from the GitHub Releases API. The site also includes user guide and privacy pages.
 
 ## Publish with GitHub Desktop
 

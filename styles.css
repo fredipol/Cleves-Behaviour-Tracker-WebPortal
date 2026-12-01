@@ -1,15 +1,16 @@
 :root {
   color-scheme: light;
-  --ink: #1f3150;
-  --muted: #60718b;
-  --blue: #3468c7;
-  --blue-dark: #214d9b;
-  --blue-soft: #eaf2ff;
-  --teal: #38a7a0;
-  --line: #dce5f1;
-  --surface: #ffffff;
-  --page: #f3f7fc;
-  --shadow: 0 18px 50px rgba(32, 61, 106, .08);
+  --charcoal: #273238;
+  --sage: #91ad8e;
+  --sage-dark: #536f57;
+  --sage-soft: #e8eee4;
+  --warm-white: #f7f5ef;
+  --ink: var(--charcoal);
+  --muted: #66716b;
+  --line: #d9e0d6;
+  --surface: #fffefa;
+  --page: var(--warm-white);
+  --shadow: 0 18px 50px rgba(39, 50, 56, .08);
 }
 
 * { box-sizing: border-box; }
@@ -19,8 +20,8 @@ body {
   min-height: 100vh;
   color: var(--ink);
   background:
-    radial-gradient(ellipse at 12% 0%, rgba(201, 222, 255, .45), transparent 32rem),
-    radial-gradient(ellipse at 94% 18%, rgba(205, 241, 237, .3), transparent 28rem),
+    radial-gradient(ellipse at 12% 0%, rgba(145, 173, 142, .18), transparent 32rem),
+    radial-gradient(ellipse at 94% 18%, rgba(145, 173, 142, .12), transparent 28rem),
     var(--page);
   font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -37,14 +38,14 @@ body {
   align-items: center;
   gap: 14px;
   padding: 6px 0 22px;
-  border-bottom: 1px solid rgba(194, 208, 228, .72);
+  border-bottom: 1px solid rgba(39, 50, 56, .14);
 }
 
-.header img {
-  width: 48px;
-  height: 48px;
-  border-radius: 13px;
-  filter: drop-shadow(0 5px 9px rgba(28, 56, 102, .12));
+.header .header-logo {
+  display: block;
+  width: 190px;
+  height: auto;
+  filter: none;
 }
 
 .header strong,
@@ -58,9 +59,9 @@ body {
   overflow: hidden;
   margin: 28px 0 30px;
   padding: clamp(26px, 5vw, 44px);
-  border: 1px solid rgba(207, 222, 244, .9);
+  border: 1px solid rgba(145, 173, 142, .35);
   border-radius: 24px;
-  background: linear-gradient(125deg, rgba(255,255,255,.96), rgba(235,243,255,.92));
+  background: linear-gradient(125deg, #fffefa, #edf1e9);
   box-shadow: var(--shadow);
 }
 
@@ -71,9 +72,9 @@ body {
   right: -88px;
   width: 300px;
   height: 300px;
-  border: 1px solid rgba(78, 127, 209, .12);
+  border: 1px solid rgba(95, 127, 99, .14);
   border-radius: 50%;
-  box-shadow: 0 0 0 26px rgba(78, 127, 209, .035), 0 0 0 56px rgba(78, 127, 209, .025);
+  box-shadow: 0 0 0 26px rgba(95, 127, 99, .035), 0 0 0 56px rgba(95, 127, 99, .025);
   content: "";
 }
 
@@ -82,7 +83,7 @@ body {
   align-items: center;
   gap: 8px;
   margin: 0 0 12px;
-  color: var(--blue-dark);
+  color: var(--sage-dark);
   font-size: 11px;
   font-weight: 750;
   letter-spacing: 1.25px;
@@ -92,7 +93,7 @@ body {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--teal);
+  background: var(--sage);
   content: "";
 }
 
@@ -124,14 +125,14 @@ body {
 
 .back-link a,
 .guide a {
-  color: var(--blue-dark);
+  color: var(--sage-dark);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 .back-link a { font-weight: 650; text-decoration: none; }
 .back-link a:hover,
-.guide a:hover { color: var(--blue); text-decoration: underline; }
-.back-link span { color: #a1afc2; }
+.guide a:hover { color: var(--charcoal); text-decoration: underline; }
+.back-link span { color: #9ba69d; }
 
 .downloads h2,
 .notes h2 {
@@ -151,13 +152,13 @@ body {
   border: 1px solid var(--line);
   border-radius: 17px;
   background: var(--surface);
-  box-shadow: 0 9px 26px rgba(36, 63, 104, .055);
+  box-shadow: 0 9px 26px rgba(39, 50, 56, .055);
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 .download-row:hover {
   transform: translateY(-2px);
-  border-color: #c7d8f2;
-  box-shadow: 0 15px 34px rgba(36, 63, 104, .1);
+  border-color: #b9cbb6;
+  box-shadow: 0 15px 34px rgba(39, 50, 56, .1);
 }
 
 .device-icon {
@@ -167,13 +168,13 @@ body {
   flex: 0 0 48px;
   place-items: center;
   border-radius: 14px;
-  background: var(--blue-soft);
+  background: var(--sage-soft);
 }
 .windows-logo { display: block; width: 27px; height: 27px; }
 .device-copy { min-width: 0; flex: 1; }
 .device-copy h3 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.2px; }
 .device-copy p { margin: 3px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
-#version-number { color: var(--blue-dark); font-weight: 700; }
+#version-number { color: var(--sage-dark); font-weight: 700; }
 
 .download-link {
   display: inline-flex;
@@ -182,10 +183,10 @@ body {
   align-items: center;
   justify-content: center;
   padding: 9px 16px;
-  border: 1px solid var(--blue);
+  border: 1px solid var(--charcoal);
   border-radius: 11px;
-  background: linear-gradient(135deg, #3d73d1, #2e5fb5);
-  box-shadow: 0 5px 12px rgba(52, 104, 199, .2);
+  background: var(--charcoal);
+  box-shadow: 0 5px 12px rgba(39, 50, 56, .18);
   color: #fff;
   font-size: 13px;
   font-weight: 700;
@@ -194,14 +195,15 @@ body {
 }
 .download-link:hover {
   transform: translateY(-1px);
-  background: linear-gradient(135deg, #315fae, #244e99);
-  box-shadow: 0 8px 17px rgba(52, 104, 199, .25);
+  background: var(--sage-dark);
+  border-color: var(--sage-dark);
+  box-shadow: 0 8px 17px rgba(39, 50, 56, .2);
 }
 .download-link.unavailable {
-  border-color: #d6e0ee;
-  background: #eef2f8;
+  border-color: #d9e0d6;
+  background: #eeeee8;
   box-shadow: none;
-  color: #71819a;
+  color: #7a827c;
   cursor: not-allowed;
 }
 
@@ -217,7 +219,7 @@ body {
   padding: 8px 12px;
   border: 1px solid transparent;
   border-radius: 10px;
-  color: var(--blue-dark);
+  color: var(--sage-dark);
   font-size: 13px;
   font-weight: 650;
   text-decoration: none;
@@ -225,8 +227,8 @@ body {
 }
 .guide-link a:hover {
   transform: translateY(-1px);
-  border-color: #d6e3f6;
-  background: rgba(255,255,255,.78);
+  border-color: rgba(145, 173, 142, .38);
+  background: rgba(255, 254, 250, .82);
   text-decoration: none;
 }
 
@@ -236,13 +238,13 @@ body {
   gap: 14px;
   margin-top: 25px;
   padding-top: 22px;
-  border-top: 1px solid rgba(194, 208, 228, .72);
+  border-top: 1px solid rgba(39, 50, 56, .14);
 }
 .notes > div {
   padding: 18px 19px;
-  border: 1px solid rgba(220, 229, 241, .9);
+  border: 1px solid rgba(39, 50, 56, .12);
   border-radius: 15px;
-  background: rgba(255,255,255,.78);
+  background: rgba(255, 254, 250, .82);
 }
 .notes h2 { margin-bottom: 6px; font-size: 14px; }
 .notes p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
@@ -252,7 +254,7 @@ body {
   align-items: center;
   gap: 8px;
   margin: 19px 2px 15px;
-  color: #74839a;
+  color: #7a827c;
   font-size: 11px;
 }
 .download-note::before {
@@ -260,16 +262,16 @@ body {
   height: 6px;
   flex: 0 0 6px;
   border-radius: 50%;
-  background: #91a4bf;
+  background: var(--sage);
   content: "";
 }
 
 .guide {
   margin: 0 0 28px;
   padding: clamp(21px, 4vw, 38px);
-  border: 1px solid rgba(220, 229, 241, .95);
+  border: 1px solid rgba(39, 50, 56, .12);
   border-radius: 20px;
-  background: rgba(255,255,255,.9);
+  background: rgba(255, 254, 250, .92);
   box-shadow: var(--shadow);
 }
 .guide h2 {
@@ -291,30 +293,30 @@ body {
 .guide code {
   overflow-wrap: anywhere;
   padding: 2px 5px;
-  border: 1px solid #e4ebf4;
+  border: 1px solid var(--line);
   border-radius: 5px;
-  background: #f4f7fb;
-  color: #3f5878;
+  background: #eeeee8;
+  color: var(--charcoal);
   font-size: .9em;
 }
 
 footer {
   padding-top: 15px;
-  border-top: 1px solid rgba(194, 208, 228, .72);
-  color: #7b899d;
+  border-top: 1px solid rgba(39, 50, 56, .14);
+  color: #7a827c;
   font-size: 11px;
 }
-footer span { padding: 0 5px; color: #b3bfce; }
+footer span { padding: 0 5px; color: #a8b0a8; }
 
 a:focus-visible {
-  outline: 3px solid rgba(52, 104, 199, .45);
+  outline: 3px solid rgba(95, 127, 99, .5);
   outline-offset: 3px;
 }
 
 @media (max-width: 600px) {
   .page { width: min(100% - 28px, 500px); padding-top: 16px; }
   .header { gap: 11px; padding-bottom: 17px; }
-  .header img { width: 42px; height: 42px; }
+  .header .header-logo { width: 160px; }
   .header strong { font-size: 14px; }
   .intro { margin: 19px 0 22px; border-radius: 19px; }
   .intro::after { top: -145px; right: -170px; }
